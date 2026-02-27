@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# vocal-agent-fr-frontend 🎙️
 
-## Getting Started
+Premium real-time frontend for the French Vocal Agent.
 
-First, run the development server:
+## Features
+- **Configurateur Premium** : Choisissez le genre de la voix, la personnalité et le scénario avec une interface glassmorphic élégante.
+- **Conversation Live** : Interaction vocale temps-réel avec visualiseur d'onde pulsé.
+- **Low Latency** : Optimisé pour une latence minimale via WebSocket et traitement audio brut (PCM).
+- **Design State-of-the-Art** : Mode sombre profond, animations fluides (Framer Motion) et effets de flou sophistiqués.
+
+## Stack Technique
+- **Framework** : Next.js 14+ (App Router)
+- **Styling** : Tailwind CSS
+- **Animations** : Framer Motion
+- **Icons** : Lucide React
+- **State** : Zustand
+
+## Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Dans le dossier vocal-agent-fr-frontend
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Utilisation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Assurez-vous que le backend est lancé (`docker compose up -d` dans le dossier backend).
+2. Lancez le frontend :
+   ```bash
+   npm run dev
+   ```
+3. Ouvrez [http://localhost:3000](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Configuration
+Si votre backend n'est pas sur `localhost:8765`, créez un fichier `.env.local` :
+```env
+NEXT_PUBLIC_BACKEND_URL=http://votre-ip:8765
+NEXT_PUBLIC_WS_URL=ws://votre-ip:8765/ws
+```
